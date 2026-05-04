@@ -1,0 +1,31 @@
+1.import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class StateCityDropdown {
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        driver.get("https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php");
+
+        WebElement stateDropdown = driver.findElement(By.id("state"));
+        Select state = new Select(stateDropdown);
+
+        state.selectByVisibleText("NCR");   // Example
+
+        WebElement cityDropdown = driver.findElement(By.id("city"));
+        cityDropdown.click();
+
+        Thread.sleep(2000);
+
+        driver.findElement(By.xpath("//option[text()='Delhi']")).click();
+
+        Thread.sleep(3000);
+
+        driver.quit();
+    }
+}
